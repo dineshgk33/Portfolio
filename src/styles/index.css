@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* Accounts for fixed navbar */
+  }
+
+  body {
+    @apply transition-colors duration-300;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-bgLight dark:bg-bgDark;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-zinc-800 rounded-full hover:bg-primaryAccent;
+  }
+}
+
+/* Premium Visual Elements */
+
+/* Grid background pattern */
+.mesh-grid {
+  background-size: 50px 50px;
+  background-image: linear-gradient(to right, rgba(108, 99, 255, 0.04) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(108, 99, 255, 0.04) 1px, transparent 1px);
+}
+
+.dark .mesh-grid {
+  background-size: 50px 50px;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+/* Radial shadow overlay to fade the grid to the edges */
+.radial-fade {
+  background: radial-gradient(circle at 50% 50%, transparent 10%, var(--radial-fade-bg) 80%);
+}
+
+/* Glassmorphism utility classes */
+.glass-nav {
+  background: rgba(248, 249, 250, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(233, 236, 239, 0.8);
+}
+
+.dark .glass-nav {
+  background: rgba(13, 13, 13, 0.75);
+  border-bottom: 1px solid rgba(42, 42, 42, 0.7);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(233, 236, 239, 0.8);
+}
+
+.dark .glass-card {
+  background: rgba(20, 20, 20, 0.6);
+  border: 1px solid rgba(42, 42, 42, 0.6);
+}
+
+/* Floating Glow Orb Animation */
+@keyframes float-orb-1 {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes float-orb-2 {
+  0% {
+    transform: translate(0px, 0px) scale(1.05);
+  }
+  50% {
+    transform: translate(-40px, 40px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1.05);
+  }
+}
+
+.animate-float-orb-1 {
+  animation: float-orb-1 15s infinite ease-in-out;
+}
+
+.animate-float-orb-2 {
+  animation: float-orb-2 18s infinite ease-in-out;
+}
+
+/* Card Glow Shadows */
+.project-card-glow:hover {
+  box-shadow: 0 10px 30px -10px rgba(108, 99, 255, 0.3),
+              0 0 20px 0px rgba(0, 217, 255, 0.15);
+}
+
+/* Custom glowing ring around avatar */
+.avatar-glow {
+  box-shadow: 0 0 25px 2px rgba(108, 99, 255, 0.4),
+              0 0 45px 5px rgba(0, 217, 255, 0.2);
+}
+
+/* Base custom font helpers */
+.font-display {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
